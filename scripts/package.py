@@ -12,7 +12,7 @@ parser.add_argument('--output', default='.runtime/release')
 args = parser.parse_args()
 out = root / args.output
 out.mkdir(parents=True, exist_ok=True)
-version = '1.0.0'
+version = '1.0.2'
 artifacts = root / 'artifacts'
 legal = [(root / name, name) for name in ('LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md', 'README.md')]
 for directory in ('docs', 'protocol'):
@@ -45,9 +45,6 @@ for platform, arch in [('windows', 'amd64'), ('linux', 'amd64'), ('linux', 'arm6
                     archive.addfile(info, stream)
 setup = artifacts / f'Chronos-Agent-{version}-windows-x64-setup.exe'
 shutil.copyfile(setup, out / setup.name)
-apk = root / 'clients/android/app/build/outputs/apk/release/app-release.apk'
-if apk.exists():
-    shutil.copyfile(apk, out / f'chronos-agent-{version}-android.apk')
 shutil.copyfile(artifacts / 'bom.cdx.json', out / 'bom.cdx.json')
 print('Staged explicit application artifacts. Add verified macOS/images before final checksums.')
 

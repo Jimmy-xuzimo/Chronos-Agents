@@ -1,3 +1,14 @@
+const appearance = document.getElementById("appearance");
+const applyAppearance = () => { document.documentElement.dataset.appearance = appearance.value; };
+let savedAppearance;
+try { savedAppearance = localStorage.getItem("chronos-agent-appearance"); } catch {}
+appearance.value = Array.from(appearance.options).some(option => option.value === savedAppearance)
+  ? savedAppearance : matchMedia("(prefers-color-scheme: dark)").matches ? "workbenchDark" : "workbenchLight";
+applyAppearance();
+appearance.addEventListener("change", () => {
+  applyAppearance();
+  try { localStorage.setItem("chronos-agent-appearance", appearance.value); } catch {}
+});
 const $ = (id) => document.getElementById(id);
 let role = "",
   csrf = "",
@@ -65,7 +76,7 @@ async function api(path, body) {
     };
     options.body = JSON.stringify(body);
   }
-  const r = await fetch(path, options);
+  const r = await fetch(new URL("." + path, document.baseURI), options);
   const data = await r.json();
   if (!r.ok) {
     if (r.status === 401 && path !== "/api/login") await session();
@@ -150,8 +161,8 @@ async function session() {
   $("bootstrap-label").hidden = initialized;
   $("totp-label").hidden = !initialized;
   $("auth-title").textContent = initialized
-    ? "回到设备工作空间。"
-    : "建立你的设备工作空间。";
+    ? "登录采集中心"
+    : "初始化采集中心";
   $("auth-help").textContent = initialized
     ? "使用本服务管理密码登录。"
     : "使用私有目录中的一次性凭据，设置至少 12 位的管理密码。";
@@ -169,9 +180,12 @@ async function session() {
 }
 async function navigate(next) {
   page = next;
-  document
-    .querySelectorAll("[data-page]")
-    .forEach((b) => b.classList.toggle("selected", b.dataset.page === page));
+  document.querySelectorAll("[data-page]").forEach(button => {
+    const selected = button.dataset.page === page;
+    button.classList.toggle("selected", selected);
+    if (selected) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
+  });
   for (const p of ["devices", "connections", "history", "settings"])
     $("hub-" + p).hidden = p !== page;
   if (page === "devices" || page === "connections" || page === "history")
@@ -204,6 +218,12 @@ async function navigate(next) {
 async function refreshDevices() {
   const result = await api("/api/v1/devices");
   devices = result.items;
+  const active = devices.filter(device => device.state !== "revoked");
+  const online = active.filter(device => device.state === "recent").length;
+  $("fleet-total").textContent = active.length;
+  $("fleet-online").textContent = online;
+  $("fleet-attention").textContent = active.length - online;
+  $("fleet-stats").hidden = false;
   $("fleet-summary").textContent =
     `${devices.length} 台设备 · ${devices.filter((d) => d.state === "recent").length} 台最近上报`;
   if (page === "devices")
@@ -248,7 +268,7 @@ function deviceCard(d) {
   const top = node("div", undefined, "heading");
   top.append(
     node("h3", d.name),
-    node("span", states[d.state] || d.state, "badge"),
+    node("span", states[d.state] || d.state, "badge device-state " + (d.state === "recent" ? "online" : d.state === "revoked" ? "revoked" : "pending")),
   );
   card.append(top, node("div", d.kind + " / " + d.id, "device-id"));
   const metrics = node("div", undefined, "metrics");

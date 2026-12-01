@@ -18,7 +18,7 @@ cat > "$app/Contents/Info.plist" <<'PLIST'
 <key>CFBundleIdentifier</key><string>dev.chronos.agents</string>
 <key>CFBundleName</key><string>Chronos Agent</string>
 <key>CFBundleExecutable</key><string>chronos-agent</string>
-<key>CFBundleShortVersionString</key><string>1.0.0</string>
+<key>CFBundleShortVersionString</key><string>1.0.2</string>
 <key>CFBundleVersion</key><string>1</string>
 <key>NSAppTransportSecurity</key><dict><key>NSAllowsLocalNetworking</key><true/></dict>
 <key>LSUIElement</key><true/>

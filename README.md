@@ -5,12 +5,12 @@
 <p align="center">
   <a href="https://github.com/Jimmy-xuzimo/Chronos-Agents/actions/workflows/verify.yml"><img src="https://github.com/Jimmy-xuzimo/Chronos-Agents/actions/workflows/verify.yml/badge.svg" alt="Verify"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="Apache 2.0"></a>
-  <img src="https://img.shields.io/badge/version-1.0.0-blue" alt="1.0.0">
+  <img src="https://img.shields.io/badge/version-1.0.2-blue" alt="1.0.2">
 </p>
 
 Chronos Agents 是独立的设备遥测项目，包含轻量采集器、Android 应用、带管理网页的 Hub，以及 Chronos Monitoring 的只读适配层。Windows、Linux、macOS 共用 Go 采集核心；Android 使用原生 Compose 与 WorkManager，并遵循相同的协议、单位和能力状态。
 
-**1.0.0 源码已准备；公开安装包以 Releases 为准。** 建议先接入一台测试节点。可用功能、构建结果和未完成的实机验证分别记录在 [验证记录](docs/VALIDATION.md)，不将交叉编译等同于实机通过。
+**v1.0.2** 更新 Windows 采集器、采集中心和 Linux／NAS 管理页。可下载平台以 [发行页](https://github.com/Jimmy-xuzimo/Chronos-Agents/releases/tag/v1.0.2) 的附件为准。各平台的实机范围见 [验证记录](docs/VALIDATION.md)。
 
 [产品主页](https://jimmy-xuzimo.github.io/Chronos-Agents/) · [发行与下载](https://github.com/Jimmy-xuzimo/Chronos-Agents/releases)
 
@@ -27,9 +27,14 @@ Chronos Agents 是独立的设备遥测项目，包含轻量采集器、Android 
 设备 → Agents Hub → Monitoring 后端适配 → Widgets。Agents 可独立运行；Widgets 使用工作台账号，不能直接用 Hub 密码或配对码登录。详情见 [三项目接入与迁移](docs/CHRONOS_ECOSYSTEM.md)。
 
 
-## Windows 客户端更新
+## v1.0.2 更新
 
-[Windows 1.0.1](https://github.com/Jimmy-xuzimo/Chronos-Agents/releases/tag/windows-v1.0.1) 与 [Widgets 1.2.0](https://github.com/Jimmy-xuzimo/Chronos-Widgets/releases/tag/v1.2.0) 采用统一的轻量彩色桌面设计。修复默认配置路径与登录自启动；版本与验证见 [Windows 发行说明](docs/releases/windows-1.0.1.md)。
+- Hub 按设备、连接、历史、设置组织管理操作，并在设备列表显示状态和最近上报。
+- Windows 原生窗口和 Linux／NAS 管理页使用工作台蓝与战术配色。Widgets 与 Windows 采集器共用视觉规范。
+- 配对、HTTPS 校验、采集策略和本机登录自启动沿用现有配置。Hub 与采集器继续使用 v1 协议。
+- Windows 安装包和 Linux 可执行程序支持 SHA256 校验。Android App 在本次仍沿用现有源码，可自行构建并签名。
+
+[发行说明](docs/releases/1.0.2.md) · [部署与配对](docs/DEPLOYMENT.md)
 
 ## 各端交互
 

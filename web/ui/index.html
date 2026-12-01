@@ -3,30 +3,36 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
     <title>Chronos Agents</title>
-    <link rel="icon" href="/logo.svg" />
-    <link rel="stylesheet" href="/style.css" />
-    <script src="/app.js" defer></script>
+    <link rel="icon" href="./logo.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./app.js" defer></script>
   </head>
   <body>
     <main>
       <header>
-        <a class="brand" href="/"
-          ><img src="/logo.svg" width="40" height="40" alt="" /><span
+        <a class="brand" href="./"
+          ><img src="./logo.svg" width="40" height="40" alt="" /><span
             ><b>Chronos Agents</b
             ><small id="role-label">设备采集与接收中心</small></span
           ></a
         >
         <div>
+          <select id="appearance" aria-label="界面外观">
+            <option value="workbenchLight">工作台蓝 · 浅色</option>
+            <option value="workbenchDark">工作台蓝 · 深色</option>
+            <option value="arknightsLight">明日方舟 · 浅色</option>
+            <option value="arknightsDark">明日方舟 · 深色</option>
+          </select>
           <span id="connection" class="badge">连接中</span
           ><button id="logout" hidden>退出登录</button>
         </div>
       </header>
       <p id="notice" role="status" hidden></p>
       <section id="auth" class="glass auth" hidden>
-        <span class="eyebrow">YOUR DEVICES. YOUR SPACE.</span>
-        <h1 id="auth-title">回到设备工作空间。</h1>
+
+        <h1 id="auth-title">登录采集中心</h1>
         <p id="auth-help">使用本服务的管理密码登录。</p>
         <form id="login">
           <label id="bootstrap-label" hidden
@@ -59,26 +65,43 @@
       </section>
       <div id="workspace" hidden>
         <nav id="hub-nav" hidden aria-label="管理页面">
-          <button data-page="devices" class="selected">设备总览</button
-          ><button data-page="connections">接入与权限</button
-          ><button data-page="history">历史与状态</button
-          ><button data-page="settings">安全与保留</button>
+          <button type="button" data-page="devices" class="selected" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>
+            <span>设备总览</span>
+          </button>
+          <button type="button" data-page="connections">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15 15 9 M8 16l-1 1a3 3 0 0 1-4-4l4-4a3 3 0 0 1 4 0 M13 15a3 3 0 0 0 4 0l4-4a3 3 0 0 0-4-4l-1 1"/></svg>
+            <span>接入与权限</span>
+          </button>
+          <button type="button" data-page="history">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18 M6 14l4-5 4 5 6-8"/></svg>
+            <span>历史与审计</span>
+          </button>
+          <button type="button" data-page="settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-4 7-11V5l-7-3-7 3v6c0 7 7 11 7 11z M9 12l2 2 4-4"/></svg>
+            <span>安全与保留</span>
+          </button>
         </nav>
         <section id="hub-devices" class="page" hidden>
           <div class="heading">
             <div>
-              <span class="eyebrow">FLEET OVERVIEW</span>
-              <h1>设备，各就各位。</h1>
+
+              <h1>设备总览</h1>
               <p id="fleet-summary">等待设备上报</p>
             </div>
             <button class="primary" id="new-device">添加设备</button>
+          </div>
+          <div id="fleet-stats" class="stats fleet-stats" aria-label="设备状态汇总" hidden>
+            <article class="glass"><small>已登记</small><strong id="fleet-total">—</strong></article>
+            <article class="glass"><small>最近上报</small><strong id="fleet-online">—</strong></article>
+            <article class="glass"><small>待确认</small><strong id="fleet-attention">—</strong></article>
           </div>
           <div id="devices" class="device-grid"></div>
         </section>
         <section id="hub-connections" class="page" hidden>
           <div class="heading">
             <div>
-              <h1>连接，边界清楚。</h1>
+              <h1>接入与权限</h1>
               <p>设备凭据只写本设备；工作台连接只读所选设备。</p>
             </div>
           </div>
@@ -129,11 +152,12 @@
         <section id="hub-history" class="page" hidden>
           <div class="heading">
             <div>
-              <h1>过去，也有迹可循。</h1>
+              <h1>历史与审计</h1>
               <p>历史保留采样时刻。进程列表默认不写入历史。</p>
             </div>
           </div>
           <article class="glass">
+            <h2>设备采样趋势</h2>
             <div class="filters">
               <label>设备<select id="history-device"></select></label
               ><label
@@ -156,8 +180,8 @@
         <section id="hub-settings" class="page" hidden>
           <div class="heading">
             <div>
-              <h1>安全，从默认开始。</h1>
-              <p>不回显设备 Token，不把凭据放在日志或导出中。</p>
+              <h1>安全与保留</h1>
+              <p>管理数据留存、登录密码和两步认证。</p>
             </div>
           </div>
           <div class="two-col">
@@ -222,7 +246,7 @@
         <section id="local" hidden>
           <div class="heading compact">
             <div>
-              <h1>设备脉搏，轻量连接。</h1>
+              <h1>本机采集</h1>
               <p id="local-state">等待连接</p>
             </div>
             <button id="upload-now" class="primary">立即采样并上传</button>
@@ -326,10 +350,7 @@
           </article>
         </section>
       </div>
-      <footer>
-        Chronos Agents · 0.1.0
-        <span>固定彩色 / 按权限采集 / HTTPS 主动上报</span>
-      </footer>
+      <footer>Chronos Agents</footer>
     </main>
     <dialog id="modal">
       <div class="modal-heading">

@@ -26,7 +26,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Prepare current application previews
         run: |
-          test -f website/assets/hub.png
+          test -f website/assets/hub-devices.png
           touch website/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -1,25 +1,79 @@
 {
-  "version": 1,
+  "version": 2,
   "font": [
     "Segoe UI Variable Text",
     "Segoe UI",
     "Microsoft YaHei UI",
     "Microsoft YaHei"
   ],
-  "ink": "#233044",
-  "muted": "#59667A",
-  "accent": "#4C5F9E",
+  "ink": "#0F172A",
+  "muted": "#334155",
+  "accent": "#1D4ED8",
   "surface": "#FFFFFF",
-  "canvas": "#F1F5F8",
-  "line": "#DAE1E8",
+  "canvas": "#F4F6FA",
+  "line": "#D6E0EC",
   "gradient": [
-    "#D5ECE1",
-    "#E2DAF4",
-    "#F1D6CB"
+    "#DBEAFE",
+    "#E0E7FF",
+    "#E7EEF7"
   ],
-  "cardRadius": 20,
-  "controlRadius": 12,
+  "cardRadius": 16,
+  "controlRadius": 8,
   "buttonHeight": 36,
   "iconStroke": 1.6,
-  "spacing": 4
+  "spacing": 4,
+  "palettes": {
+    "workbenchLight": {
+      "ink": "#0F172A",
+      "muted": "#334155",
+      "accent": "#1D4ED8",
+      "surface": "#FFFFFF",
+      "canvas": "#F4F6FA",
+      "line": "#D6E0EC",
+      "edge": "#DBEAFE",
+      "edge2": "#E0E7FF",
+      "good": "#047857",
+      "warning": "#92400E",
+      "danger": "#B91C1C"
+    },
+    "workbenchDark": {
+      "ink": "#F1F5F9",
+      "muted": "#DDE5F0",
+      "accent": "#93C5FD",
+      "surface": "#111827",
+      "canvas": "#090D16",
+      "line": "#515E72",
+      "edge": "#DBEAFE",
+      "edge2": "#E0E7FF",
+      "good": "#6EE7B7",
+      "warning": "#FCD34D",
+      "danger": "#FCA5A5"
+    },
+    "arknightsLight": {
+      "ink": "#1C2229",
+      "muted": "#293647",
+      "accent": "#785308",
+      "surface": "#ECEFF2",
+      "canvas": "#D4D9DF",
+      "line": "#ADB6C2",
+      "edge": "#CED7E1",
+      "edge2": "#AAB6C3",
+      "good": "#047857",
+      "warning": "#92400E",
+      "danger": "#B91C1C"
+    },
+    "arknightsDark": {
+      "ink": "#F1F5F9",
+      "muted": "#DDE5F0",
+      "accent": "#F5CC53",
+      "surface": "#181B21",
+      "canvas": "#101216",
+      "line": "#495362",
+      "edge": "#CED7E1",
+      "edge2": "#AAB6C3",
+      "good": "#6EE7B7",
+      "warning": "#FCD34D",
+      "danger": "#FCA5A5"
+    }
+  }
 }
